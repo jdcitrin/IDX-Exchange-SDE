@@ -11,7 +11,9 @@ const FILTERS = {
   beds: 'L_Keyword2 >= ?',
   baths: 'LM_Dec_3 >= ?',
 };
-const ALLOWED_PARAMS = ['limit', 'offset', ...Object.keys(FILTERS)];
+const SORT_COLUMNS = ['L_SystemPrice', 'ListingContractDate', 'LM_Int2_3', 'L_Keyword2'];
+const SORT_ORDERS = ['asc', 'desc'];
+const ALLOWED_PARAMS = ['limit', 'offset', 'sortBy', 'sortOrder', ...Object.keys(FILTERS)];
 const MAX_LIMIT = 100;
 
 const INTEGER = /^\d+$/;
@@ -38,7 +40,12 @@ function validate(query) {
     if (typeof value !== 'string') return `${key} must be a single value`;
   }
 
-  const { limit, offset, city, zipcode, minPrice, maxPrice, beds, baths } = query;
+  const { limit, offset, city, zipcode, minPrice, maxPrice, beds, baths, sortBy, sortOrder } = query;
+
+  if (sortBy !== undefined && !SORT_COLUMNS.includes(sortBy)) {
+    return `sortBy must be one of: ${SORT_COLUMNS.join(', ')}`;
+  }
+  if (sortOrder !== undefined && !SORT_ORDERS.includes(sortOrder)) return 'sortOrder must be asc or desc';
 
   if (limit !== undefined && (!INTEGER.test(limit) || Number(limit) < 1 || Number(limit) > MAX_LIMIT)) {
     return `limit must be an integer between 1 and ${MAX_LIMIT}`;
@@ -75,10 +82,12 @@ router.get('/', async (req, res) => {
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const limit = Number(req.query.limit ?? 20);
   const offset = Number(req.query.offset ?? 0);
+  const { sortBy, sortOrder = 'asc' } = req.query;
+  const orderBy = sortBy ? `${sortBy} ${sortOrder.toUpperCase()}, id` : 'id';
 
   try {
     const [rows] = await pool.query(
-      `SELECT ${COLUMNS} FROM rets_property ${where} ORDER BY id LIMIT ? OFFSET ?`,
+      `SELECT ${COLUMNS} FROM rets_property ${where} ORDER BY ${orderBy} LIMIT ? OFFSET ?`,
       [...params, limit, offset]
     );
     const [[{ total }]] = await pool.query(`SELECT COUNT(*) AS total FROM rets_property ${where}`, params);

@@ -13,13 +13,15 @@ export default function ListingsPage() {
   const [filters, setFilters] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(20);
+  const [sort, setSort] = useState('');
 
   useEffect(() => {
     let ignore = false;
     setLoading(true);
     setError(null);
 
-    fetchProperties({ ...filters, limit: itemsPerPage, offset: (currentPage - 1) * itemsPerPage })
+    const [sortBy, sortOrder] = sort.split(':');
+    fetchProperties({ ...filters, sortBy, sortOrder, limit: itemsPerPage, offset: (currentPage - 1) * itemsPerPage })
       .then((result) => {
         if (!ignore) setData(result);
       })
@@ -33,17 +35,24 @@ export default function ListingsPage() {
     return () => {
       ignore = true;
     };
-  }, [filters, currentPage, itemsPerPage]);
+  }, [filters, sort, currentPage, itemsPerPage]);
 
   // apply new filters and go back to page 1
   function handleSearch(newFilters) {
     setFilters({ ...newFilters });
+    setSort('');
     setCurrentPage(1);
   }
 
   // remove all filters and go back to page 1
   function handleClear() {
     setFilters({});
+    setSort('');
+    setCurrentPage(1);
+  }
+
+  function handleSortChange(event) {
+    setSort(event.target.value);
     setCurrentPage(1);
   }
 
@@ -85,6 +94,18 @@ export default function ListingsPage() {
   return (
     <section>
       <PropertyFilters onSearch={handleSearch} onClear={handleClear} />
+      <label>
+        Sort by{' '}
+        <select value={sort} onChange={handleSortChange}>
+          <option value="">Default</option>
+          <option value="L_SystemPrice:asc">Price: low to high</option>
+          <option value="L_SystemPrice:desc">Price: high to low</option>
+          <option value="ListingContractDate:desc">Date listed: newest</option>
+          <option value="ListingContractDate:asc">Date listed: oldest</option>
+          <option value="LM_Int2_3:desc">Square feet: largest</option>
+          <option value="L_Keyword2:desc">Beds: most</option>
+        </select>
+      </label>
       {content}
     </section>
   );
