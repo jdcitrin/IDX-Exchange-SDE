@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { fetchPropertyDetail } from '../api/client';
+import { fetchOpenHouses, fetchPropertyDetail } from '../api/client';
+import OpenHouses from '../components/OpenHouses';
 import PropertyImageGallery from '../components/PropertyImageGallery';
 import PropertyMap from '../components/PropertyMap';
 
@@ -8,6 +9,7 @@ import PropertyMap from '../components/PropertyMap';
 export default function PropertyDetailPage() {
   const { id } = useParams();
   const [property, setProperty] = useState(null);
+  const [openHouses, setOpenHouses] = useState([]);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -15,9 +17,11 @@ export default function PropertyDetailPage() {
     setProperty(null);
     setError(null);
 
-    fetchPropertyDetail(id)
-      .then((result) => {
-        if (!ignore) setProperty(result);
+    Promise.all([fetchPropertyDetail(id), fetchOpenHouses(id)])
+      .then(([propertyResult, openHouseResult]) => {
+        if (ignore) return;
+        setProperty(propertyResult);
+        setOpenHouses(openHouseResult);
       })
       .catch((err) => {
         if (!ignore) setError(err.message);
@@ -59,6 +63,9 @@ export default function PropertyDetailPage() {
 
         <h3>Location</h3>
         <PropertyMap lat={property.LMD_MP_Latitude} lng={property.LMD_MP_Longitude} />
+
+        <h3>Open Houses</h3>
+        <OpenHouses openHouses={openHouses} />
       </>
     );
   }
