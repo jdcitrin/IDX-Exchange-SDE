@@ -5,7 +5,7 @@ export default function PropertyMap({ lat, lng }) {
   const key = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
   return (
-    <div>
+    <div className="property-map">
       <iframe
         title="Property location"
         width="100%"
