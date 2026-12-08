@@ -1,37 +1,14 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { fetchOpenHouses, fetchPropertyDetail } from '../api/client';
 import OpenHouses from '../components/OpenHouses';
 import PropertyImageGallery from '../components/PropertyImageGallery';
 import PropertyMap from '../components/PropertyMap';
+import usePropertyDetail from '../hooks/usePropertyDetail';
 import './PropertyDetailPage.css';
 
 // full page for one property
 export default function PropertyDetailPage() {
   const { id } = useParams();
-  const [property, setProperty] = useState(null);
-  const [openHouses, setOpenHouses] = useState([]);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let ignore = false;
-    setProperty(null);
-    setError(null);
-
-    Promise.all([fetchPropertyDetail(id), fetchOpenHouses(id)])
-      .then(([propertyResult, openHouseResult]) => {
-        if (ignore) return;
-        setProperty(propertyResult);
-        setOpenHouses(openHouseResult);
-      })
-      .catch((err) => {
-        if (!ignore) setError(err.message);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [id]);
+  const { property, openHouses, error } = usePropertyDetail(id);
 
   let content;
   if (error) {
