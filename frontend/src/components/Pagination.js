@@ -2,6 +2,7 @@ import './Pagination.css';
 
 // work out which page numbers and ellipses to show
 export function getPageNumbers(currentPage, totalPages) {
+  // always show 7 slots so the buttons dont jump around when changing pages
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
