@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { parsePhotos } from '../utils/photos';
 import './PropertyImageGallery.css';
 
-// main photo with arrows and a lightbox
+// main photo with arrows, thumbnails and a lightbox
 export default function PropertyImageGallery({ rawPhotos }) {
   const photos = parsePhotos(rawPhotos);
   const [index, setIndex] = useState(0);
@@ -34,6 +34,18 @@ export default function PropertyImageGallery({ rawPhotos }) {
         <button onClick={(e) => move(e, -1)}>‹</button>
         <img className="gallery__main" src={photos[index]} alt="" onClick={() => setLightboxOpen(true)} />
         <button onClick={(e) => move(e, 1)}>›</button>
+      </div>
+
+      <div className="gallery__thumbs">
+        {photos.map((photo, i) => (
+          <img
+            key={i}
+            className={i === index ? 'gallery__thumb gallery__thumb--active' : 'gallery__thumb'}
+            src={photo}
+            alt=""
+            onClick={() => setIndex(i)}
+          />
+        ))}
       </div>
 
       {lightboxOpen && (

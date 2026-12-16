@@ -14,8 +14,9 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div role="alert">
-          <p>Something went wrong.</p>
+        <div className="error-message" role="alert">
+          <strong>Something went wrong.</strong>
+          <p>This part of the page failed to load. Try again, or refresh the page.</p>
           <button onClick={() => this.setState({ hasError: false })}>Try again</button>
         </div>
       );

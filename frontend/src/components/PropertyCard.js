@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 import PropertyImageCarousel from './PropertyImageCarousel';
 import './PropertyCard.css';
@@ -29,3 +30,17 @@ export default function PropertyCard({ property }) {
     </article>
   );
 }
+
+PropertyCard.propTypes = {
+  property: PropTypes.shape({
+    listingId: PropTypes.string.isRequired,
+    photos: PropTypes.string,
+    price: PropTypes.number,
+    address: PropTypes.string,
+    city: PropTypes.string,
+    state: PropTypes.string,
+    beds: PropTypes.number,
+    baths: PropTypes.number,
+    sqft: PropTypes.number,
+  }).isRequired,
+};

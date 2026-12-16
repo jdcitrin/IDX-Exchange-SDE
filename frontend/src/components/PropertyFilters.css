@@ -3,29 +3,19 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .filters label {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.9rem;
-}
-
-.filters input,
-.filters select,
-.filters button {
-  font: inherit;
-  padding: 6px 8px;
-  color: #000;
-  background: #fff;
-  border: 1px solid #767676;
-  border-radius: 0;
-}
-
-.filters button {
-  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .filters input {

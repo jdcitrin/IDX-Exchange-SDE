@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { parsePhotos } from '../utils/photos';
+import './PropertyImageCarousel.css';
 
 // photo slider for a listing card
 export default function PropertyImageCarousel({ rawPhotos, alt }) {
@@ -17,14 +18,14 @@ export default function PropertyImageCarousel({ rawPhotos, alt }) {
   }
 
   return (
-    <div>
+    <div className="carousel">
       <img className="property-card__photo" src={photos[index]} alt={alt} />
       {photos.length > 1 && (
-        <div>
-          <button onClick={(e) => show(e, index - 1)}>‹</button>
-          <span> {index + 1} / {photos.length} </span>
-          <button onClick={(e) => show(e, index + 1)}>›</button>
-        </div>
+        <>
+          <button className="carousel__arrow carousel__arrow--prev" onClick={(e) => show(e, index - 1)}>‹</button>
+          <button className="carousel__arrow carousel__arrow--next" onClick={(e) => show(e, index + 1)}>›</button>
+          <span className="carousel__counter">{index + 1} / {photos.length}</span>
+        </>
       )}
     </div>
   );

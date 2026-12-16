@@ -62,21 +62,28 @@ export default function ListingsPage() {
     window.scrollTo(0, 0);
   }
 
-  let content;
-  if (loading) {
-    content = <p>Loading properties…</p>;
-  } else if (error) {
-    content = <p role="alert">Error: {error}</p>;
-  } else if (data.results.length === 0) {
-    content = <p>No properties match your filters. Try changing or clearing them.</p>;
-  } else {
+  let summary = '';
+  if (!loading && !error && data.results.length > 0) {
     const first = (currentPage - 1) * itemsPerPage + 1;
     const last = first + data.results.length - 1;
+    summary = `Showing ${first.toLocaleString()}-${last.toLocaleString()} of ${data.total.toLocaleString()} properties`;
+  }
+
+  let content;
+  if (loading) {
+    content = <p className="status-message">Loading properties…</p>;
+  } else if (error) {
+    content = (
+      <div className="error-message" role="alert">
+        <strong>Couldn't load properties</strong>
+        <p>{error}</p>
+      </div>
+    );
+  } else if (data.results.length === 0) {
+    content = <p className="status-message">No properties match your filters. Try changing or clearing them.</p>;
+  } else {
     content = (
       <>
-        <p className="listings__count">
-          Showing {first.toLocaleString()}-{last.toLocaleString()} of {data.total.toLocaleString()} properties
-        </p>
         <div className="listings__grid">
           {data.results.map((property) => (
             <PropertyCard key={property.id} property={property} />
@@ -94,18 +101,21 @@ export default function ListingsPage() {
   return (
     <section>
       <PropertyFilters onSearch={handleSearch} onClear={handleClear} />
-      <label>
-        Sort by{' '}
-        <select value={sort} onChange={handleSortChange}>
-          <option value="">Default</option>
-          <option value="L_SystemPrice:asc">Price: low to high</option>
-          <option value="L_SystemPrice:desc">Price: high to low</option>
-          <option value="ListingContractDate:desc">Date listed: newest</option>
-          <option value="ListingContractDate:asc">Date listed: oldest</option>
-          <option value="LM_Int2_3:desc">Square feet: largest</option>
-          <option value="L_Keyword2:desc">Beds: most</option>
-        </select>
-      </label>
+      <div className="listings__toolbar">
+        <p className="listings__count">{summary}</p>
+        <label className="listings__sort">
+          Sort by
+          <select value={sort} onChange={handleSortChange}>
+            <option value="">Default</option>
+            <option value="L_SystemPrice:asc">Price: low to high</option>
+            <option value="L_SystemPrice:desc">Price: high to low</option>
+            <option value="ListingContractDate:desc">Date listed: newest</option>
+            <option value="ListingContractDate:asc">Date listed: oldest</option>
+            <option value="LM_Int2_3:desc">Square feet: largest</option>
+            <option value="L_Keyword2:desc">Beds: most</option>
+          </select>
+        </label>
+      </div>
       {content}
     </section>
   );
