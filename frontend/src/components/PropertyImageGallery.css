@@ -22,6 +22,29 @@
   cursor: zoom-in;
 }
 
+.gallery__thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.gallery__thumb {
+  width: 80px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.gallery__thumb--active {
+  border-color: var(--text);
+  opacity: 1;
+}
+
 .gallery__lightbox {
   position: fixed;
   inset: 0;
