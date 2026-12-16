@@ -1,6 +1,6 @@
 # IDX Exchange Property Listings
 
-A fullstack real estate listings app which enables user to browse over 55,000 California properties. Users are able to filter by city, zip code, price, beds and baths, sort the results, and open any listing to see its photos, description, map location and upcoming open houses.
+A fullstack real estate listings app which enables user to browse over 48,000 California properties. Users are able to filter by city, zip code, price, beds and baths, sort the results, and open any listing to see its photos, description, map location and upcoming open houses.
 
 ![Screenshot of the listings page](docs/screenshot.png)
 
@@ -67,11 +67,11 @@ curl "http://localhost:5000/api/properties?city=Irvine&limit=1"
 ```
 ```json
 {
-  "total": 723,
+  "total": 585,
   "limit": 1,
   "offset": 0,
   "results": [
-    { "listingId": "1142070303", "address": "142 Hedge Bloom", "city": "Irvine", "price": 1028888, "beds": 3, "baths": 3, "sqft": 1390 }
+    { "listingId": "1142070303", "address": "142 Hedge Bloom", "city": "Irvine", "price": 999998, "beds": 3, "baths": 3, "sqft": 1390 }
   ]
 }
 ```
@@ -81,10 +81,10 @@ Invalid input returns `400` with `{ "error": "..." }`.
 ### GET /api/properties/:id
 
 ```bash
-curl http://localhost:5000/api/properties/1175978785
+curl http://localhost:5000/api/properties/1201682984
 ```
 ```json
-{ "L_ListingID": "1175978785", "L_Address": "4719 Wortser", "L_City": "Sherman Oaks", "L_SystemPrice": 1449000 }
+{ "L_ListingID": "1201682984", "L_Address": "1769 Scarlett Road", "L_City": "Rancho Mission Viejo", "L_SystemPrice": 1250000 }
 ```
 
 Returns `404` if not found and `400` for an invalid ID.
@@ -92,10 +92,10 @@ Returns `404` if not found and `400` for an invalid ID.
 ### GET /api/properties/:id/openhouses
 
 ```bash
-curl http://localhost:5000/api/properties/1175978785/openhouses
+curl http://localhost:5000/api/properties/1201682984/openhouses
 ```
 ```json
-[{ "id": 16, "listingId": "1175978785", "date": "2026-09-20", "startTime": "13:00:00", "endTime": "16:00:00" }]
+[{ "id": 307, "listingId": "1201682984", "date": "2026-12-14", "startTime": "13:30:00", "endTime": "16:30:00" }]
 ```
 
 Returns `[]` if there are none and `404` if the listing doesn't exist.
