@@ -21,6 +21,7 @@ export default function ListingsPage() {
     setError(null);
 
     const [sortBy, sortOrder] = sort.split(':');
+    // pages start at 1 but offset starts at 0 so page 2 skips the first 20
     fetchProperties({ ...filters, sortBy, sortOrder, limit: itemsPerPage, offset: (currentPage - 1) * itemsPerPage })
       .then((result) => {
         if (!ignore) setData(result);

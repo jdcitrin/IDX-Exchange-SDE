@@ -71,6 +71,7 @@ router.get('/', async (req, res) => {
   const error = validate(req.query);
   if (error) return res.status(400).json({ error });
 
+  // only add filters that were sent and use ? so user input never goes straight into the sql
   const conditions = [];
   const params = [];
   for (const [name, condition] of Object.entries(FILTERS)) {
@@ -83,6 +84,8 @@ router.get('/', async (req, res) => {
   const limit = Number(req.query.limit ?? 20);
   const offset = Number(req.query.offset ?? 0);
   const { sortBy, sortOrder = 'asc' } = req.query;
+  // sortBy is safe to put in the sql because validate only allows whitelisted columns
+  // id breaks ties so the same row never shows up on two pages
   const orderBy = sortBy ? `${sortBy} ${sortOrder.toUpperCase()}, id` : 'id';
 
   try {
