@@ -5,6 +5,11 @@ import PropertyMap from '../components/PropertyMap';
 import usePropertyDetail from '../hooks/usePropertyDetail';
 import './PropertyDetailPage.css';
 
+// show a dash instead of null or blank when a listing is missing a value
+function formatValue(value) {
+  return value == null || value === '' ? '—' : Number(value).toLocaleString();
+}
+
 // full page for one property
 export default function PropertyDetailPage() {
   const { id } = useParams();
@@ -25,13 +30,15 @@ export default function PropertyDetailPage() {
       <div className="detail__card">
         <PropertyImageGallery rawPhotos={property.L_Photos} />
 
-        <h2 className="detail__price">${Number(property.L_SystemPrice).toLocaleString()}</h2>
+        <h2 className="detail__price">
+          {property.L_SystemPrice ? `$${Number(property.L_SystemPrice).toLocaleString()}` : 'Price unavailable'}
+        </h2>
         <p className="detail__address">
           {property.L_Address}, {property.L_City}, {property.L_State} {property.L_Zip}
         </p>
         <p className="detail__stats">
-          {property.L_Keyword2} beds · {Number(property.LM_Dec_3)} baths · {property.LM_Int2_3} sqft · Built{' '}
-          {property.YearBuilt}
+          {formatValue(property.L_Keyword2)} beds · {formatValue(property.LM_Dec_3)} baths ·{' '}
+          {formatValue(property.LM_Int2_3)} sqft · Built {property.YearBuilt || '—'}
         </p>
 
         <section className="detail__section">
