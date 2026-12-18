@@ -30,9 +30,10 @@ React app (port 3000) → Express API (port 5000) → MySQL in Docker (port 3306
    ```bash
    docker run -d --name idx-mysql-local -e MYSQL_ROOT_PASSWORD=(insert password here) -e MYSQL_DATABASE=rets -p (insert port here):3306 mysql:8.0
    ```
-4. Load the course SQL dump, then the indexes:
+4. Get `rets_property.sql` and `rets_openhouse.sql` from your team lead, then load them and the indexes. The files contain `0000-00-00` dates, so each import relaxes `sql_mode` first:
    ```bash
-   docker exec -i idx-mysql-local mysql -u(insert username here) -p(insert password here) rets < path/to/rets_dump.sql
+   (echo "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION';"; cat path/to/rets_property.sql) | docker exec -i idx-mysql-local mysql -u(insert username here) -p(insert password here) rets
+   (echo "SET SESSION sql_mode='NO_ENGINE_SUBSTITUTION';"; cat path/to/rets_openhouse.sql) | docker exec -i idx-mysql-local mysql -u(insert username here) -p(insert password here) rets
    docker exec -i idx-mysql-local mysql -u(insert username here) -p(insert password here) rets < backend/sql/indexes.sql
    docker exec -i idx-mysql-local mysql -u(insert username here) -p(insert password here) rets < backend/sql/composite_indexes.sql
    ```
@@ -117,7 +118,8 @@ curl http://localhost:5000/api/health
 
 ## Known Issues
 
-- About 200 listings have no photos.
+- About 100 listings have no photos.
+- Photo links in older tables can expire. Get fresh tables before using.
 - City search needs the full city name.
 - Past open houses are still shown.
 
